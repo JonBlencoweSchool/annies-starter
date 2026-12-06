@@ -1,6 +1,6 @@
 import os
 import sqlite3
-from flask import Flask, render_template, request, jsonify, send_from_directory
+from flask import Flask, render_template, request, jsonify, redirect, url_for
 
 app = Flask(__name__)
 
@@ -62,21 +62,21 @@ def index():
     
     return render_template('index.html', flavours=flavours, reviews=reviews)
 
-# API Endpoint to receive reviews (both online and synced from offline)
 @app.route('/api/reviews', methods=['POST'])
 def add_review():
-    data = request.get_json()
+    flavour_id = request.form['flavour_id']
+    reviewer = request.form['reviewer']
+    rating = request.form['rating']
+    comment = request.form['comment']
+
     conn = sqlite3.connect(DB_NAME)
     c = conn.cursor()
     c.execute(
         'INSERT INTO reviews (flavour_id, reviewer, rating, comment) VALUES (?, ?, ?, ?)',
-        (data['flavour_id'], data['reviewer'], data['rating'], data['comment'])
+        (flavour_id, reviewer, rating, comment)
     )
     conn.commit()
     conn.close()
-    return jsonify({"status": "success"}), 201
 
-# Serve Service Worker from root so its scope covers the entire app
-@app.route('/sw.js')
-def service_worker():
-    return send_from_directory('static', 'sw.js', mimetype='application/javascript')
+    return redirect(url_for('index'))
+

@@ -45,25 +45,29 @@
         <!-- Add Review Form -->
         <div class="card bg-base-100 shadow-xl p-6 mb-10">
             <h2 class="text-xl font-bold mb-4">Leave a Review</h2>
-            <form id="review-form" class="space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <select id="flavour_id" class="select select-bordered w-full" required>
-                        {% for flavour in flavours %}
-                        <option value="{{ flavour.id }}">{{ flavour.name }}</option>
-                        {% endfor %}
-                    </select>
-                    <input type="text" id="reviewer" placeholder="Your Name" class="input input-bordered w-full" required />
-                    <select id="rating" class="select select-bordered w-full">
-                        <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
-                        <option value="4">⭐⭐⭐⭐ (4/5)</option>
-                        <option value="3">⭐⭐⭐ (3/5)</option>
-                        <option value="2">⭐⭐ (2/5)</option>
-                        <option value="1">⭐ (1/5)</option>
-                    </select>
-                </div>
-                <textarea id="comment" class="textarea textarea-bordered w-full" placeholder="What did you think?" required></textarea>
-                <button type="submit" class="btn btn-primary">Submit Review</button>
-            </form>
+                <form action="/api/reviews" method="post" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <select id="flavour_id" name="flavour_id" class="select select-bordered w-full" required>
+                            {% for flavour in flavours %}
+                            <option value="{{ flavour.id }}">{{ flavour.name }}</option>
+                            {% endfor %}
+                        </select>
+                        
+                        <input type="text" id="reviewer" name="reviewer" placeholder="Your Name" class="input input-bordered w-full" required />
+                        
+                        <select id="rating" name="rating" class="select select-bordered w-full">
+                            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                            <option value="3">⭐⭐⭐ (3/5)</option>
+                            <option value="2">⭐⭐ (2/5)</option>
+                            <option value="1">⭐ (1/5)</option>
+                        </select>
+                    </div>
+                    
+                    <textarea id="comment" name="comment" class="textarea textarea-bordered w-full" placeholder="What did you think?" required></textarea>
+                    
+                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                </form>
         </div>
 
         <!-- Reviews List -->
