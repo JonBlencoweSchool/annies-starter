@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cupcake">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annie's Ice Cream - Bathurst</title>
+    <!-- Tailwind & daisyUI CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-base-200 min-h-screen">
+
+    <!-- Navbar with Online/Offline Status Indicator -->
+    <div class="navbar bg-primary text-primary-content shadow-lg px-6">
+        <div class="flex-1">
+            <a class="text-2xl font-bold">🍦 Annie's Ice Cream</a>
+        </div>
+    </div>
+
+    <div class="container mx-auto p-6 max-w-4xl">
+        <!-- Hero / Store Info (From Annie's Bathurst) -->
+        <div class="alert bg-base-100 shadow-sm mb-8">
+            <div>
+                <h3 class="font-bold">82/86 George St, Bathurst NSW 2795</h3>
+                <div class="text-xs">Handcrafted ice cream made fresh in Bathurst. Try a scoop and leave a review below!</div>
+            </div>
+        </div>
+
+        <!-- Flavours Grid -->
+        <h2 class="text-2xl font-bold mb-4">Our Flavours</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            {% for flavour in flavours %}
+            <div class="card bg-base-100 shadow-xl">
+                <figure class="h-48 bg-base-300">
+                    <img src="{{ flavour.image_url }}" alt="{{ flavour.name }}" class="object-cover w-full h-full" />
+                </figure>
+                <div class="card-body">
+                    <h2 class="card-title">{{ flavour.name }}</h2>
+                    <p class="text-sm">{{ flavour.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Add Review Form -->
+        <div class="card bg-base-100 shadow-xl p-6 mb-10">
+            <h2 class="text-xl font-bold mb-4">Leave a Review</h2>
+            <form id="review-form" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <select id="flavour_id" class="select select-bordered w-full" required>
+                        {% for flavour in flavours %}
+                        <option value="{{ flavour.id }}">{{ flavour.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="text" id="reviewer" placeholder="Your Name" class="input input-bordered w-full" required />
+                    <select id="rating" class="select select-bordered w-full">
+                        <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                        <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                        <option value="3">⭐⭐⭐ (3/5)</option>
+                        <option value="2">⭐⭐ (2/5)</option>
+                        <option value="1">⭐ (1/5)</option>
+                    </select>
+                </div>
+                <textarea id="comment" class="textarea textarea-bordered w-full" placeholder="What did you think?" required></textarea>
+                <button type="submit" class="btn btn-primary">Submit Review</button>
+            </form>
+        </div>
+
+        <!-- Reviews List -->
+        <h2 class="text-2xl font-bold mb-4">Customer Reviews</h2>
+        <div id="reviews-list" class="space-y-4">
+            {% for review in reviews %}
+            <div class="card bg-base-100 shadow-sm p-4">
+                <div class="flex justify-between items-center">
+                    <span class="font-bold">{{ review.reviewer }} <span class="badge badge-secondary ml-2">{{ review.flavour_name }}</span></span>
+                    <span>{{ "⭐" * review.rating }}</span>
+                </div>
+                <p class="mt-2 text-base-content/80">{{ review.comment }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
